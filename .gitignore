@@ -1,0 +1,17 @@
+@"
+# Data files (too large, proprietary)
+data/raw/
+data/processed/
+
+# Stata temp files
+*.stswp
+*.stsem
+
+# Output (optional: comment out if you want outputs on GitHub)
+# output/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+"@ | Out-File -FilePath ".gitignore" -Encoding utf8

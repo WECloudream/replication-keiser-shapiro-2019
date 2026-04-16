@@ -1,0 +1,7 @@
+Heterogeneous Effects by Baseline Pollution Level
+	m_group1	m_group2	m_group3
+downstreamXcumulgrants	-0.003	-0.026	-0.464
+	="(0.351)"	="(0.262)"	="(0.407)"
+N	5130	4764	7672
+Clusters	89	74	86
+ymean	-0.682	12.697	37.383

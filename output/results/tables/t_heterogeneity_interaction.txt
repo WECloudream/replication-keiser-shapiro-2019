@@ -1,0 +1,11 @@
+Interaction Test: Heterogeneous Effects by Baseline Pollution
+	interaction
+downstreamXcumulgrants	0.163
+	="(0.248)"
+highXgrants	-1.415***
+	="(0.319)"
+medXgrants	-0.443
+	="(0.314)"
+N	55950
+Clusters	801
+Net effect: high pollution	-1.252
