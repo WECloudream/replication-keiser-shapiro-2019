@@ -12,28 +12,34 @@ the water quality impact of CWA grants varies with baseline pollution levels.
 
 The original replication package (Harvard Dataverse, DOI: 10.7910/DVN/2JRHN6)
 contains two do-files with hardcoded absolute paths. This repo reorganizes
-the code into a modular pipeline that runs portably on any machine, adds
-economic commentary throughout, and contributes an extension analysis not
-present in the original paper.
+the code into a modular pipeline with project-relative paths, adds economic
+commentary throughout, and contributes an extension analysis not present in
+the original paper.
 
 ---
 
 ## Repository Structure
-├── pipeline.do                  ← Run this to replicate everything
-├── code/
-│   ├── original/                ← Original author files (unmodified)
-│   └── replication/
-│       ├── 00_header.do         ← Dependencies, globals, output dirs
-│       ├── 01_maps.do           ← Map data export
-│       ├── 02_figures.do        ← Figures 2–4 (pollution trends, event studies)
-│       ├── 03_tables.do         ← Tables 1–6 (main results)
-│       └── 04_heterogeneity.do  ← Extension: heterogeneous treatment effects
-├── data/
-│   └── raw/                     ← Original data from replication package
-└── output/
-└── results/
-├── figures/
-└── tables/
+```text
+code/
+  original/                      Original author files (unmodified)
+  replication/
+    pipeline.do                  Run this Stata file to replicate everything
+    00_header.do                 Dependencies, globals, output dirs
+    01_maps.do                   Map data export
+    02_figures.do                Figures 2-4 (pollution trends, event studies)
+    03_tables.do                 Tables 1-6 (main results)
+    04_heterogeneity.do          Extension: heterogeneous treatment effects
+    04b_export_for_cf.do         Export CSV for the Python causal forest
+    05_causal_forest.py          Python causal forest extension
+data/
+  raw/                           Original data from replication package
+  processed/                     Generated CSV for Python extension
+output/
+  results/
+    maps/
+    figures/
+    tables/
+```
 
 ---
 
@@ -43,16 +49,18 @@ present in the original paper.
 2. Download the original data from Harvard Dataverse:
    `https://doi.org/10.7910/DVN/2JRHN6`
    and place all folders inside `data/raw/`
-3. Open Stata, go to `File → Do`, select `pipeline.do`
+3. Open Stata, go to `File → Do`, select `code/replication/pipeline.do`
    - Runs all Stata code and exports data for causal forest
    - All Stata outputs appear in `output/results/`
 4. Run the causal forest extension in Python:
-   - code/replication/05_causal_forest.py
+   - `python code/replication/05_causal_forest.py`
    - Requires: pandas, numpy, econml, scikit-learn, matplotlib
    - Output: `output/results/figures/f_causal_forest_cate.pdf`
 
 **Requirements:** Stata 15+, packages `reghdfe`, `tuples`, `renvars`,
-`eclplot`, `estout` (auto-installed on first run)
+`eclplot`, `estout` (auto-installed on first run). The Stata pipeline
+uses Windows-style path replacement and exports `.wmf` figures, so it is
+documented and tested on Windows.
 
 ---
 
@@ -159,7 +167,7 @@ The original package contained two do-files (`1_header.do` and
 `keiserShapiro_CWA.do`) with hardcoded absolute paths pointing to the
 authors' local Dropbox directory. This repo makes the following changes:
 
-1. Merged both files into a modular four-file pipeline
+1. Merged both files into a modular replication pipeline
 2. Replaced all hardcoded paths with dynamic globals via `c(pwd)`
 3. Defined `$data` and `$results` globals to eliminate `cd` dependency
 4. Created output directories programmatically via `cap mkdir`
