@@ -1,4 +1,3 @@
-@"
 # Data files (too large, proprietary)
 data/raw/
 data/processed/
@@ -14,4 +13,3 @@ data/processed/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-"@ | Out-File -FilePath ".gitignore" -Encoding utf8

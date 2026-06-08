@@ -61,8 +61,9 @@ as-is for exact replication; can be changed to `.pdf` by replacing
 `c(pwd)` in Stata returns the current working directory at execution
 time, not the location of the do-file. Running `pipeline.do` via
 command line from a different directory will cause path resolution
-to fail. The correct way to run is always via `File → Do` in the
-Stata GUI, which sets the working directory to the file's location.
+to fail. The correct way to run is to open
+`code/replication/pipeline.do` via `File → Do` in the Stata GUI, which
+sets the working directory to the file's location.
 
 ---
 

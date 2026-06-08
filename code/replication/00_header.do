@@ -5,6 +5,7 @@ cap ssc install reghdfe
 cap ssc install tuples
 cap ssc install renvars
 cap ssc install eclplot
+cap ssc install estout
 
 * ============================================================
 * Control variables

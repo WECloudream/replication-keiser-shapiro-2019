@@ -2,7 +2,9 @@
 * pipeline.do - Full Replication Pipeline
 * Keiser & Shapiro (2019) - Clean Water Act Replication
 * ============================================================
-* How to run: File -> Do in Stata, or right-click -> Execute
+* How to run: open code/replication/pipeline.do via File -> Do in Stata,
+* or right-click -> Execute. Running command-line do from another working
+* directory can break path resolution because c(pwd) is used below.
 * ============================================================
 clear all
 global root = subinstr("`c(pwd)'", "\code\replication", "", .)
